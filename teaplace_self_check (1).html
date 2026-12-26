@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#234b3b">
+<title>TEAPLACE 생활 건강 자가진단</title>
+<meta name="description" content="TEAPLACE 자가진단으로 나의 생활 습관을 확인하고 나에게 어울리는 차를 추천받아 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TEAPLACE">
+<meta property="og:title" content="TEAPLACE 생활 건강 자가진단">
+<meta property="og:description" content="TEAPLACE 자가진단으로 나의 생활 습관을 확인하고 나에게 어울리는 차를 추천받아 보세요.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TEAPLACE 생활 건강 자가진단">
+<meta name="twitter:description" content="TEAPLACE 자가진단으로 나의 생활 습관을 확인하고 나에게 어울리는 차를 추천받아 보세요.">
+<style>
+:root{--green:#234b3b;--green2:#39765a;--cream:#f7f7f1;--ink:#202821;--muted:#6e786f;--line:#e2e8e1;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.55}
+.wrap{max-width:680px;margin:0 auto;padding:22px 16px 48px}
+.brand{font-size:13px;letter-spacing:.16em;font-weight:800;color:var(--green2);text-align:center;margin:10px 0 8px}
+h1{font-size:clamp(25px,6vw,34px);line-height:1.25;text-align:center;margin:0;color:var(--green)}
+.sub{text-align:center;color:var(--muted);font-size:14px;margin:10px auto 24px;max-width:440px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,5vw,30px);box-shadow:0 12px 32px rgba(30,60,40,.05)}
+.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-bottom:12px}
+.track{height:6px;background:#edf1ed;border-radius:20px;overflow:hidden;margin-bottom:26px}
+.bar{height:100%;background:var(--green2);width:10%;transition:width .2s}
+.kicker{font-size:12px;color:var(--green2);font-weight:800;letter-spacing:.08em;margin-bottom:9px}
+.question{font-size:21px;line-height:1.4;font-weight:800;margin:0 0 8px}
+.helper{font-size:13px;color:var(--muted);margin:0 0 20px}
+.options{display:grid;gap:10px}
+.option{display:flex;align-items:flex-start;gap:12px;padding:14px 15px;border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:.15s;background:#fff}
+.option:hover{border-color:#9eb9a7;background:#fbfdfb}
+.option.selected{border:1.5px solid var(--green2);background:#f1f7f2}
+.num{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:50%;background:#f0f3ef;color:var(--green);font-size:12px;font-weight:800}
+.option.selected .num{background:var(--green2);color:#fff}
+.option span:last-child{font-size:15px;padding-top:2px}
+.actions{display:flex;gap:10px;margin-top:24px}
+button{border:0;border-radius:12px;padding:14px 18px;font-size:15px;font-weight:750;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:#eef1ed;color:var(--green);min-width:92px}
+.primary{background:var(--green);color:#fff;flex:1}
+.note{text-align:center;color:var(--muted);font-size:12px;margin-top:17px}
+.hidden{display:none!important}
+.result-head{text-align:center}
+.result-head h2{font-size:26px;color:var(--green);margin:4px 0 8px}
+.result-head p{color:var(--muted);font-size:14px;margin:0 0 20px}
+.summary{background:#f2f6f1;border-radius:15px;padding:16px;margin:18px 0 20px}
+.summary strong{display:block;color:var(--green);margin-bottom:5px}
+.product{border:1px solid var(--line);border-radius:16px;padding:17px;margin-top:12px}
+.rank{font-size:12px;font-weight:800;color:var(--green2);margin-bottom:5px}
+.product h3{font-size:19px;margin:0 0 7px;color:var(--green)}
+.product p{font-size:14px;color:#536057;margin:0 0 12px}
+.ingredients{font-size:12px;color:var(--muted);margin-bottom:14px}
+.link{display:inline-block;text-decoration:none;background:var(--green);color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:750}
+.disclaimer{font-size:12px;color:var(--muted);line-height:1.6;margin-top:20px}
+.restart{width:100%;margin-top:20px;background:#eef1ed;color:var(--green)}
+@media(min-width:600px){.wrap{padding-top:36px}}
+/* Mobile-first refinements: comfortable reading, thumb-sized controls, no overflow. */
+html{min-width:320px;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{min-height:100svh;overscroll-behavior-y:contain}
+button,.option,.link{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,.option:focus-within,.link:focus-visible{outline:3px solid #8bb79a;outline-offset:3px}
+@media(max-width:520px){
+ .wrap{width:100%;max-width:100%;padding:18px 12px calc(28px + env(safe-area-inset-bottom));}
+ .brand{font-size:12px;margin:5px 0 7px;letter-spacing:.18em}
+ h1{font-size:27px;line-height:1.28}
+ .sub{font-size:13px;line-height:1.55;margin:8px auto 18px}
+ .panel{border-radius:19px;padding:19px 15px;box-shadow:0 7px 22px rgba(30,60,40,.045)}
+ .topline{font-size:12px;margin-bottom:10px}
+ .track{margin-bottom:23px;height:7px}
+ .kicker{font-size:11px;margin-bottom:8px}
+ .question{font-size:20px;line-height:1.48;word-break:keep-all;margin-bottom:8px}
+ .helper{font-size:13px;line-height:1.55;margin-bottom:17px}
+ .options{gap:9px}
+ .option{min-height:60px;align-items:center;gap:11px;padding:13px 12px;border-radius:13px}
+ .num{flex-basis:30px;height:30px;font-size:12px}
+ .option span:last-child{font-size:15px;line-height:1.5;padding-top:0;word-break:keep-all}
+ .actions{position:sticky;bottom:0;z-index:5;margin:18px -15px -19px;padding:12px 15px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);border-radius:0 0 19px 19px;box-shadow:0 -5px 15px rgba(30,60,40,.04)}
+ button{min-height:48px;padding:13px 16px;font-size:15px;border-radius:12px}
+ .secondary{min-width:82px}
+ .note{font-size:11px;line-height:1.5;margin:29px 0 0}
+ .result-head h2{font-size:23px;line-height:1.35;word-break:keep-all}
+ .result-head p{font-size:13px;line-height:1.6}
+ .summary{padding:15px;margin:15px 0 17px;font-size:14px}
+ .product{padding:15px;margin-top:10px;border-radius:14px}
+ .product h3{font-size:18px}
+ .product p{font-size:13px;line-height:1.6}
+ .ingredients{font-size:12px;line-height:1.6;word-break:keep-all}
+ .link{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:12px 14px;font-size:14px;text-align:center}
+ .disclaimer{font-size:11px;line-height:1.65}
+ .restart{margin-top:16px}
+}
+@media(max-width:360px){
+ .wrap{padding-left:10px;padding-right:10px}
+ .panel{padding-left:13px;padding-right:13px}
+ .question{font-size:19px}
+ .option{padding:12px 10px;gap:9px}
+ .option span:last-child{font-size:14px}
+ .actions{margin-left:-13px;margin-right:-13px;padding-left:13px;padding-right:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">TEAPLACE</div>
+  <h1>나의 생활 건강 체크</h1>
+  <p class="sub">10가지 질문으로 생활 습관을 돌아보고<br>나에게 어울리는 차를 찾아보세요.</p>
+
+  <section class="panel" id="quiz">
+    <div class="topline"><span id="stepLabel">QUESTION 01 / 10</span><span id="percent">10%</span></div>
+    <div class="track"><div class="bar" id="progress"></div></div>
+    <div class="kicker" id="kicker">생활 습관 체크</div>
+    <h2 class="question" id="question"></h2>
+    <p class="helper">가장 본인의 상태와 가까운 항목을 선택해 주세요.</p>
+    <div class="options" id="options"></div>
+    <div class="actions">
+      <button class="secondary" id="prev" type="button">이전</button>
+      <button class="primary" id="next" type="button" disabled>다음 질문</button>
+    </div>
+    <p class="note">답변은 마지막 결과를 확인하는 데 사용됩니다.</p>
+  </section>
+
+  <section class="panel hidden" id="result">
+    <div class="result-head">
+      <div class="kicker">YOUR TEA MATCH</div>
+      <h2>고객님의 생활 습관 체크 결과</h2>
+      <p>선택하신 고민과 생활 습관을 바탕으로<br>TEAPLACE 제품을 추천해 드립니다.</p>
+    </div>
+    <div class="summary" id="summary"></div>
+    <div id="products"></div>
+    <p class="disclaimer">본 결과는 답변을 바탕으로 차 제품을 소개하는 참고 정보이며, 질병의 진단·치료 또는 예방을 위한 의학적 판단이 아닙니다. 지속되거나 심한 불편이 있다면 의료 전문가와 상담해 주세요. 물 섭취량은 개인의 건강 상태와 활동량 등에 따라 달라질 수 있습니다.</p>
+    <button class="restart" id="restart" type="button">처음부터 다시 하기</button>
+  </section>
+</main>
+<script>
+const questions = [
+ {title:"Q1. 최근 아침에 일어났을 때 몸 상태는 어떤 편인가요?",opts:[
+  "얼굴이나 몸이 자주 붓는 편이에요.",
+  "몸이 무겁고 개운하지 않은 날이 많아요.",
+  "특별한 불편 없이 가벼운 편이에요.",
+  "날마다 차이가 있어 일정하지 않아요."]},
+ {title:"Q2. 평소 배변 주기는 어떤 편인가요?",opts:[
+  "매일 규칙적으로 배변하는 편이에요.",
+  "하루에 한 번 정도 배변해요.",
+  "2~3일에 한 번 정도 배변해요.",
+  "3일 이상 배변하지 못하는 경우도 있어요."]},
+ {title:"Q3. 식사 후 소화 상태는 어떤 편인가요?",opts:[
+  "식사 후에도 속이 편안한 편이에요.",
+  "식사 후 속이 더부룩할 때가 있어요.",
+  "배에 가스가 차거나 복부 팽만감이 있어요.",
+  "식사 후 속이 무겁고 소화가 오래 걸리는 느낌이에요."]},
+ {title:"Q4. 최근 수면 상태는 어떤가요?",opts:[
+  "잠자리에 들면 금방 잠드는 편이에요.",
+  "잠들기까지 시간이 오래 걸리는 편이에요.",
+  "자다가 중간에 여러 번 깨는 편이에요.",
+  "충분히 자도 아침에 개운하지 않아요."]},
+ {title:"Q5. 평소 커피나 카페인 음료를 얼마나 마시나요?",opts:[
+  "카페인을 특별히 제한하지 않아요.",
+  "카페인을 줄이려고 노력하고 있어요.",
+  "카페인을 마시면 잠이나 컨디션에 영향을 받아요.",
+  "카페인에 민감해서 거의 마시지 않아요."]},
+ {title:"Q6. 하루 동안 물을 얼마나 마시나요?",opts:[
+  "하루 2잔 이하로 마시는 편이에요.",
+  "하루 3~4잔 정도 마셔요.",
+  "하루 5~7잔 정도 마셔요.",
+  "하루 8잔 이상 마시는 편이에요."]},
+ {title:"Q7. 평소 피로감은 어느 정도인가요?",opts:[
+  "하루 대부분 활기차게 생활해요.",
+  "가끔 피곤하지만 일상생활에 지장은 없어요.",
+  "오후가 되면 피로감이 크게 느껴져요.",
+  "충분히 쉬어도 피곤한 날이 많아요."]},
+ {title:"Q8. 평소 식사 습관은 어떤 편인가요?",opts:[
+  "채소와 과일을 매일 챙겨 먹어요.",
+  "채소와 과일을 가끔 먹어요.",
+  "육류나 탄수화물 위주로 식사하는 편이에요.",
+  "가공식품이나 배달 음식을 자주 먹어요."]},
+ {title:"Q9. 평소 가장 자주 마시는 음료는 무엇인가요?",opts:[
+  "아메리카노나 라떼 등 커피를 주로 마셔요.",
+  "탄산음료나 달콤한 음료를 자주 마셔요.",
+  "생수나 일반 물을 주로 마셔요.",
+  "보리차나 허브차 등 차 종류를 즐겨 마셔요."]},
+ {title:"Q10. 현재 가장 신경 쓰이는 건강 관리 영역은 무엇인가요?",opts:[
+  "아침에 일어났을 때 얼굴이나 몸이 자주 붓는 편이에요.",
+  "배변이 불규칙하거나 속이 더부룩한 날이 많아요.",
+  "잠들기 어렵거나 자고 일어나도 개운하지 않아요.",
+  "커피를 자주 마시거나 카페인 섭취가 부담스러워요."]}
+];
+const products = {
+ pumpkin:{name:"밸런스 펌킨티",ingredients:"늙은호박 · 차가버섯 · 율무 · 율피 · 팥",desc:"붓기와 배변 습관을 신경 쓰는 고객에게 소개하는 블렌딩 티입니다.",url:"https://smartstore.naver.com/kij4490/products/13006059591"},
+ luna:{name:"루나가든티",ingredients:"케모마일 · 레몬그라스 · 연자육 · 국화",desc:"하루를 차분하게 마무리하고 편안한 휴식 습관을 만들고 싶은 고객에게 소개합니다.",url:"https://smartstore.naver.com/kij4490/products/13069202999"},
+ guma:{name:"구마리뷰티",ingredients:"고구마 · 늙은호박 · 돼지감자 · 율피 · 팥 · 연자육",desc:"배변 습관을 신경 쓰는 고객에게 소개하는 원물 블렌딩 티입니다.",url:"https://smartstore.naver.com/kij4490/products/13267411824"},
+ mini:{name:"미니카페라이크티",ingredients:"치커리뿌리 · 블랙보리 · 백태 · 귀리 · 돼지감자",desc:"커피 대신 즐길 수 있는 카페인 없는 곡물·뿌리 원료 블렌딩 음료입니다.",url:"https://smartstore.naver.com/kij4490/products/13273311025"}
+};
+let current=0, answers=Array(10).fill(null);
+const $=id=>document.getElementById(id);
+function render(){
+ const q=questions[current];
+ $("stepLabel").textContent=`QUESTION ${String(current+1).padStart(2,"0")} / 10`;
+ $("percent").textContent=`${Math.round((current+1)*10)}%`;
+ $("progress").style.width=`${(current+1)*10}%`;
+ $("kicker").textContent=current===9?"FINAL CHECK":"생활 습관 체크";
+ $("question").textContent=q.title;
+ $("options").innerHTML="";
+ q.opts.forEach((label,i)=>{
+  const el=document.createElement("label");
+  el.className="option"+(answers[current]===i?" selected":"");
+  el.setAttribute("role","radio");el.setAttribute("aria-checked",answers[current]===i?"true":"false");el.tabIndex=0;
+  el.innerHTML=`<span class="num">${String(i+1).padStart(2,"0")}</span><span></span>`;
+  el.querySelector("span:last-child").textContent=label;
+  el.addEventListener("click",()=>{answers[current]=i;render();});
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();answers[current]=i;render();}});
+  $("options").appendChild(el);
+ });
+ $("prev").disabled=current===0;
+ $("next").disabled=answers[current]===null;
+ $("next").textContent=current===9?"추천 결과 보기":"다음 질문";
+}
+function recommend(){
+ const goal=answers[9];
+ let scores={pumpkin:0,luna:0,guma:0,mini:0};
+ let eligible=[];
+ if(goal===0){eligible=["pumpkin"];scores.pumpkin+=100;}
+ if(goal===1){eligible=["pumpkin","guma"];scores.pumpkin+=100;scores.guma+=100;}
+ if(goal===2){eligible=["luna"];scores.luna+=100;}
+ if(goal===3){eligible=["mini"];scores.mini+=100;}
+ // Lifestyle answers refine the products already relevant to the selected goal.
+ if(answers[0]===0)scores.pumpkin+=3;
+ if(answers[0]===1)scores.pumpkin+=1;
+ if(answers[1]===2){scores.pumpkin+=2;scores.guma+=3;if(goal===0)eligible.push("guma");}
+ if(answers[1]===3){scores.pumpkin+=2;scores.guma+=3;if(goal===0)eligible.push("guma");}
+ if(answers[1]===1){scores.pumpkin+=1;scores.guma+=1;}
+ if(answers[3]===1||answers[3]===2)scores.luna+=3;
+ if(answers[3]===3)scores.luna+=1;
+ if(answers[4]===1)scores.mini+=1;
+ if(answers[4]===2)scores.mini+=2;
+ if(answers[4]===3)scores.mini+=2;
+ if(answers[8]===0)scores.mini+=2;
+ // Q10 determines the eligible product family. Do not recommend unrelated products.
+ const ranked=eligible.map(k=>({key:k,score:scores[k]})).sort((a,b)=>b.score-a.score);
+ let chosen=[];
+ if(ranked.length===1)chosen=ranked;
+ else if(ranked.length>1){
+  const best=ranked[0].score;
+  chosen=ranked.filter(x=>x.score===best);
+  // The bowel concern intentionally allows both matching products to be shown.
+  if(goal===1)chosen=ranked;
+  chosen=chosen.slice(0,2);
+ }
+ return chosen;
+}
+function showResult(){
+ const goalTexts=[
+  "아침의 붓기와 몸 상태",
+  "배변 습관과 식후 불편",
+  "수면과 휴식 습관",
+  "카페인 섭취와 음료 선택"
+ ];
+ $("summary").innerHTML="";
+ const strong=document.createElement("strong");strong.textContent="가장 신경 쓰이는 관리 영역";
+ const p=document.createElement("div");p.textContent=goalTexts[answers[9]];
+ $("summary").append(strong,p);
+ const holder=$("products");holder.innerHTML="";
+ const chosen=recommend();
+ chosen.forEach((item,i)=>{
+  const product=products[item.key];
+  const card=document.createElement("article");card.className="product";
+  const rank=document.createElement("div");rank.className="rank";rank.textContent=chosen.length===1?"추천 제품":`추천 ${i+1}순위`;
+  const title=document.createElement("h3");title.textContent=product.name;
+  const desc=document.createElement("p");desc.textContent=product.desc;
+  const ing=document.createElement("div");ing.className="ingredients";ing.textContent=product.ingredients;
+  const link=document.createElement("a");link.className="link";link.href=product.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="네이버에서 바로 구매하기";
+  card.append(rank,title,desc,ing,link);holder.appendChild(card);
+ });
+ const purchaseNote=document.createElement("p");
+ purchaseNote.className="note";
+ purchaseNote.textContent=chosen.length>1?"원하는 제품의 구매 버튼을 각각 눌러 개별 구매할 수 있습니다.":"버튼을 누르면 추천 제품의 네이버 스마트스토어 상품 페이지로 이동합니다.";
+ holder.appendChild(purchaseNote);
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$("prev").addEventListener("click",()=>{if(current>0){current--;render();}});
+$("next").addEventListener("click",()=>{if(answers[current]===null)return;if(current<9){current++;render();}else showResult();});
+$("restart").addEventListener("click",()=>{current=0;answers=Array(10).fill(null);$("result").classList.add("hidden");$("quiz").classList.remove("hidden");render();window.scrollTo({top:0,behavior:"smooth"});});
+render();
+</script>
+</body>
+</html>
